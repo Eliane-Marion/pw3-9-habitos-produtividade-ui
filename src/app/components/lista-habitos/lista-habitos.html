@@ -1,0 +1,36 @@
+@if (erro()) { <p role="alert">{{ erro() }}</p> }
+@if (aviso()) { <p role="status">{{ aviso() }}</p> }
+@if (abriuForm()) {
+  <app-form-habito [habito]="selecionado()" [ocupado]="ocupado()" (salvar)="salvar($event)"
+    (cancelar)="fecharFormulario()" />
+} @else {
+  <section>
+    <div class="cabecalho">
+      <h2>Lista de hábitos</h2>
+      <button class="principal" [disabled]="ocupado() || !carregou()" (click)="abrir()">Novo hábito</button>
+    </div>
+    @if (erro()) { <button (click)="carregar()" [disabled]="ocupado()">Atualizar lista</button> }
+    @if (!carregou() && ocupado()) { <p>Carregando hábitos…</p> }
+    @if (carregou() && !habitos().length) {
+      <p>Nenhum hábito cadastrado. Crie o primeiro em “Novo hábito”.</p>
+    }
+    @if (habitos().length) {
+      <div class="tabela"><table>
+        <thead><tr><th>Descrição</th><th>Dias consecutivos</th><th>Meta em dias</th><th>Conquista</th><th>Ações</th></tr></thead>
+        <tbody>
+          @for (h of habitos(); track h.id) {
+            <tr>
+              <td>{{ h.descricao }}</td><td>{{ h.diasConsecutivos }}</td><td>{{ h.metaDias }}</td>
+              <td>{{ h.conquistaAlcancada ? 'Alcançada' : 'Em andamento' }}</td>
+              <td><div class="acoes">
+                <button [disabled]="ocupado()" (click)="fazerCheckin(h.id)">Check-in</button>
+                <button [disabled]="ocupado()" (click)="abrir(h)">Editar</button>
+                <button [disabled]="ocupado()" (click)="excluir(h.id)">Excluir</button>
+              </div></td>
+            </tr>
+          }
+        </tbody>
+      </table></div>
+    }
+  </section>
+}

@@ -1,0 +1,21 @@
+<section>
+  <h2>{{ habito ? 'Editar hábito' : 'Novo hábito' }}</h2>
+  <form [formGroup]="form" (ngSubmit)="enviar()">
+    <fieldset [disabled]="ocupado()">
+      <label for="descricao">Descrição</label>
+      <input id="descricao" formControlName="descricao" maxlength="500" required>
+      @if (form.controls.descricao.touched && form.controls.descricao.invalid) {
+        <p role="alert">Escreva uma descrição de até 500 caracteres.</p>
+      }
+      <label for="meta">Meta em dias</label>
+      <input id="meta" type="number" formControlName="metaDias" min="1" step="1" required>
+      @if (form.controls.metaDias.touched && form.controls.metaDias.invalid) {
+        <p role="alert">Informe um número inteiro de 1 a 2147483647.</p>
+      }
+      <div class="acoes">
+        <button type="submit" class="principal">Salvar</button>
+        <button type="button" (click)="cancelar.emit()">Cancelar</button>
+      </div>
+    </fieldset>
+  </form>
+</section>
